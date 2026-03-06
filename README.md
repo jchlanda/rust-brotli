@@ -3,6 +3,29 @@
 [![crates.io](https://img.shields.io/crates/v/brotli.svg)](https://crates.io/crates/brotli)
 [![Build Status](https://travis-ci.org/dropbox/rust-brotli.svg?branch=master)](https://travis-ci.org/dropbox/rust-brotli)
 
+## Pauthtest
+In order to be able to run `all-features` in `c` crate it is necessary to
+provide a patched, pauth-enabled `libc`. Please check out
+https://github.com/jchlanda/libc/tree/jakub/0.2.178-pauthtest and register it
+through a `patch` section:
+
+```diff
+diff --git a/Cargo.toml b/Cargo.toml
+index ad1ff5f..fcb7921 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -64,3 +64,6 @@ simd = []
+ std = ["alloc-stdlib", "brotli-decompressor/std"]
+  validation = ["sha2"]
+   vector_scratch_space = []
+   +
+   +[patch.crates-io]
+   +libc = { path = '<patches_root>/libc' }
+```
+
+The main crate's `all-features` tests seem to be broken, it is outside of the
+scope of this fork to fix it.
+
 ## What's new in 8.0.2
 Fix for memory leak in ffi API
 
