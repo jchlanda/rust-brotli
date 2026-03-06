@@ -1,4 +1,5 @@
 [package]
+edition = "2015"
 name = "brotli-ffi"
 version = "2.0.0"
 authors = ["Daniel Reiter Horn <danielrh@dropbox.com>", "The Brotli Authors"]
@@ -16,11 +17,8 @@ autobins = false
 path = "src/lib.rs"
 crate-type = ["cdylib", "staticlib", "rlib"]
 
-[profile.release]
-lto = true
-
 [dependencies]
-"brotli" = { version = "~8.0", default-features = false, features = ["ffi-api"] }
+brotli = { path = "..", default-features = false, features = ["ffi-api"] }
 
 [features]
 default = ["std"]
