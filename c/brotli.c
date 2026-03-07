@@ -872,10 +872,20 @@ static BROTLI_BOOL DecompressFile(Context* context, BrotliDecoderState* s) {
   }
 }
 
+static void* CustomMalloc(void* opaque, size_t size) {
+    (void)opaque;
+    return malloc(size);
+}
+
+static void CustomFree(void* opaque, void* address) {
+    (void)opaque;
+    free(address);
+}
+
 static BROTLI_BOOL DecompressFiles(Context* context) {
   while (NextFile(context)) {
     BROTLI_BOOL is_ok = BROTLI_TRUE;
-    BrotliDecoderState* s = BrotliDecoderCreateInstance(NULL, NULL, NULL);
+    BrotliDecoderState* s = BrotliDecoderCreateInstance(CustomMalloc, CustomFree, NULL);
     if (!s) {
       fprintf(stderr, "out of memory\n");
       return BROTLI_FALSE;
@@ -932,7 +942,7 @@ static BROTLI_BOOL CompressFile(Context* context, BrotliEncoderState* s) {
 static BROTLI_BOOL CompressFiles(Context* context) {
   while (NextFile(context)) {
     BROTLI_BOOL is_ok = BROTLI_TRUE;
-    BrotliEncoderState* s = BrotliEncoderCreateInstance(NULL, NULL, NULL);
+    BrotliEncoderState* s = BrotliEncoderCreateInstance(CustomMalloc, CustomFree, NULL);
     if (!s) {
       fprintf(stderr, "out of memory\n");
       return BROTLI_FALSE;
